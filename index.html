@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Artistry | Vibrant Indian Makeup</title>
+    <!-- Elegant Font Pairings: Playfair Display for headings, Poppins for clean body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS VARIABLES: NEW VIBRANT PALETTE --- */
+        :root {
+            /* The vibrant gradient: Deep pink/red transitioning to warm orange */
+            --brand-gradient: linear-gradient(135deg, #D91A5A, #FF5E3A);
+            --brand-red: #D91A5A;
+            --brand-orange: #FF5E3A;
+            --blush-pink: #FFF0F3;
+            --deep-plum: #2A0A12; /* A very dark, warm plum instead of harsh black */
+            --warm-white: #FFFAFA;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--warm-white);
+            color: var(--deep-plum);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY & UTILITIES --- */
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; }
+        
+        .section-title { 
+            font-size: 2.8rem; 
+            text-align: center; 
+            margin-bottom: 3.5rem; 
+            color: var(--deep-plum);
+        }
+        
+        .section-title span {
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--brand-gradient);
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 50px; /* Softer, more feminine button shape */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(217, 26, 90, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(217, 26, 90, 0.4);
+        }
+
+        /* --- ANIMATIONS --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 250, 250, 0.98);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(42, 10, 18, 0.05);
+        }
+        nav .logo { 
+            font-family: var(--font-heading); 
+            font-size: 1.8rem; 
+            font-weight: 600; 
+            letter-spacing: 1px; 
+            color: var(--brand-red);
+        }
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav a { 
+            text-decoration: none; 
+            color: var(--deep-plum); 
+            font-size: 0.9rem; 
+            font-weight: 500;
+            text-transform: uppercase; 
+            transition: color 0.3s; 
+        }
+        nav a:hover { color: var(--brand-orange); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            /* Warm gradient overlay on the background image */
+            background: linear-gradient(rgba(42, 10, 18, 0.6), rgba(217, 26, 90, 0.3)), url('https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: white;
+            position: relative;
+        }
+        
+        .hero h1 { 
+            font-size: 4.5rem; 
+            margin-bottom: 1rem; 
+            letter-spacing: 2px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .hero p { 
+            font-size: 1.2rem; 
+            font-weight: 300;
+            margin-bottom: 2.5rem; 
+            max-width: 650px; 
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* --- PORTFOLIO SECTION --- */
+        .section { padding: 100px 5%; }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .portfolio-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .portfolio-item:hover img { transform: scale(1.08); }
+
+        /* --- TIPS SECTION (Soft Pink Background) --- */
+        .tips-bg { background-color: var(--blush-pink); }
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        .tip-card { 
+            background: white;
+            padding: 40px 30px; 
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(217, 26, 90, 0.05);
+            transition: transform 0.3s ease;
+        }
+        .tip-card:hover {
+            transform: translateY(-10px);
+        }
+        .tip-card .icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background: var(--brand-gradient);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .tip-card h3 { 
+            color: var(--brand-red); 
+            margin-bottom: 15px; 
+            font-size: 1.5rem; 
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 4px solid;
+            border-image: var(--brand-gradient) 1; /* Vibrant border top */
+        }
+        .testimonial-card p { 
+            font-style: italic; 
+            margin-bottom: 20px; 
+            color: #555;
+        }
+        .testimonial-card h4 { 
+            color: var(--brand-orange); 
+            font-size: 1.1rem;
+        }
+
+        /* --- BOOKING/CONTACT SECTION --- */
+        .booking-bg {
+            background: linear-gradient(to bottom, var(--warm-white), var(--blush-pink));
+        }
+        .contact-container { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            text-align: center; 
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(217, 26, 90, 0.08);
+        }
+
+        /* --- FOOTER --- */
+        footer { 
+            background: var(--deep-plum); 
+            color: var(--blush-pink); 
+            text-align: center; 
+            padding: 40px 20px; 
+            font-size: 0.9rem; 
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            nav ul { display: none; /* In a real app, you'd add a hamburger menu here */ }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">LUXE ARTISTRY</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#tips">Beauty Tips</a></li>
+            <li><a href="#testimonials">Love Notes</a></li>
+            <li><a href="#contact">Book Me</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <div class="fade-in">
+            <h1>Ignite Your <span>Glow</span></h1>
+            <p>Vibrant, flawless, and modern artistry tailored for the Indian woman. From radiant bridal looks to bold editorial fashion.</p>
+            <a href="#contact" class="btn">Enquire Now</a>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="section">
+        <h2 class="section-title fade-in">Signature <span>Looks</span></h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item fade-in">
+                <img src="https://images.unsplash.com/photo-1615206981242-db6cb1e8ea79?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Indian Bridal Makeup with Red Accents">
+            </div>
+            <div class="portfolio-item fade-in" style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1512496115851-a1c8f1307458?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Glamorous Warm Toned Makeup">
+            </div>
+            <div class="portfolio-item fade-in" style="transition-delay: 0.4s;">
+                <img src="https://images.unsplash.com/photo-1526510747491-58f928ec870c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Editorial Makeup with Bold Lips">
+            </div>
+        </div>
+    </section>
+
+    <!-- MAKEUP TIPS -->
+    <section id="tips" class="section tips-bg">
+        <h2 class="section-title fade-in">Pro Indian <span>Beauty Secrets</span></h2>
+        <div class="tips-grid">
+            <div class="tip-card fade-in">
+                <div class="icon-wrapper">1</div>
+                <h3>The Humidity Shield</h3>
+                <p>For Indian summers and monsoons, skin prep is everything. Layering a gripping primer with a setting spray *before* foundation locks your base in seamlessly.</p>
+            </div>
+            <div class="tip-card fade-in" style="transition-delay: 0.2s;">
+                <div class="icon-wrapper">2</div>
+                <h3>Embrace Warm Tones</h3>
+                <p>Indian skin tones naturally radiate with warm, golden, and olive undertones. Swatch foundations on the jawline and embrace peach or orange color correctors for dark circles.</p>
+            </div>
+            <div class="tip-card fade-in" style="transition-delay: 0.4s;">
+                <div class="icon-wrapper">3</div>
+                <h3>The Perfect Pout</h3>
+                <p>Pairing a heavy, traditional red lehenga? Try a monochromatic look. Use a lip tint that mirrors the undertone of your outfit, topped with a high-shine gloss for modern elegance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section">
+        <h2 class="section-title fade-in">Client <span>Love Notes</span></h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <p>"She completely understood my vision for my Sangeet. I wanted something vibrant and pink without looking washed out. The makeup stayed flawless through hours of dancing!"</p>
+                <h4>- Priya Sharma, Mumbai</h4>
+            </div>
+            <div class="testimonial-card fade-in" style="transition-delay: 0.2s;">
+                <p>"Absolute perfection. I asked for a bold red lip for my cocktail reception and she delivered the most precise, beautiful application I've ever seen. Highly recommended."</p>
+                <h4>- Ananya Desai, Delhi</h4>
+            </div>
+            <div class="testimonial-card fade-in" style="transition-delay: 0.4s;">
+                <p>"Professional, punctual, and a true artist. She made my skin look like absolute glass while incorporating the perfect flush of coral blush for my day wedding."</p>
+                <h4>- Roshni V., Bangalore</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOOGLE FORM ENQUIRY BUTTON SECTION -->
+    <section id="contact" class="section booking-bg">
+        <div class="contact-container fade-in">
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">Reserve Your <span>Date</span></h2>
+            <p style="margin-bottom: 2.5rem; font-size: 1.15rem; color: #555;">
+                Currently taking bookings for the upcoming wedding and festive seasons across India. <br><br>
+                Tap the button below to provide your event details, and I will personally call you to curate your dream look!
+            </p>
+            <!-- Google Form Link Button -->
+            <a href="https://forms.gle/8v4Qvrdaz1iX43ET6" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 18px 45px; font-size: 1.1rem;">Fill Out Enquiry Form</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Luxe Artistry. All Rights Reserved. Crafted with Passion.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR ANIMATIONS -->
+    <script>
+        // Intersection Observer for scroll animations
+        const faders = document.querySelectorAll('.fade-in');
+        
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+    </script>
+</body>
+</html>
